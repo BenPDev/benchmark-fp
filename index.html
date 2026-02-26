@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano de Otimização Operacional | Fernandes & Parente</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            base: '#0a0a0f',
+                            surface: '#12121a',
+                            border: '#2a2a35'
+                        },
+                        accent: {
+                            emerald: '#10b981',
+                            emeraldDim: 'rgba(16, 185, 129, 0.15)',
+                            gold: '#f59e0b',
+                            crimson: '#e11d48'
+                        }
+                    },
+                    boxShadow: {
+                        'glow-emerald': '0 0 40px -10px rgba(16, 185, 129, 0.3)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-brand-base text-gray-100 overflow-x-hidden selection:bg-accent-emerald selection:text-brand-base">
+
+    <!-- Background Noise/Grain for depth -->
+    <div class="fixed inset-0 pointer-events-none noise-overlay opacity-30 z-0"></div>
+
+    <!-- Navigation / Progress Indicator -->
+    <nav
+        class="fixed top-0 left-0 w-full z-50 px-6 py-4 flex justify-between items-center mix-blend-difference pointer-events-none">
+        <div class="font-display font-bold text-sm tracking-widest uppercase text-gray-400">
+            F&P 2026
+        </div>
+        <div class="flex gap-2" id="slide-indicators">
+            <!-- Populated via JS -->
+        </div>
+    </nav>
+
+    <!-- Slide Container -->
+    <main class="relative z-10 snap-y snap-mandatory h-screen overflow-y-auto no-scrollbar" id="slider">
+
+        <!-- SLIDE 1: Hero / Capa -->
+        <section class="slide snap-start w-full h-screen flex flex-col justify-center px-6 md:px-16" id="slide-1">
+            <div class="max-w-7xl mx-auto w-full relative">
+                <div
+                    class="absolute -top-32 -left-20 w-80 h-80 md:w-96 md:h-96 bg-accent-emerald rounded-full mix-blend-screen filter blur-[128px] opacity-20 z-0">
+                </div>
+
+                <div class="relative z-10 flex flex-col gap-6">
+                    <div class="flex-1">
+                        <p
+                            class="font-mono text-accent-gold text-xs md:text-sm tracking-widest uppercase mb-4 md:mb-6 slide-up-1">
+                            Proposta
+                            Estratégica</p>
+                        <h1
+                            class="font-display text-5xl md:text-8xl lg:text-9xl font-bold leading-[0.9] tracking-tight mb-4 slide-up-2">
+                            Operação<br>
+                            <span
+                                class="text-transparent bg-clip-text bg-gradient-to-r from-accent-emerald to-accent-gold">Exponencial.</span>
+                        </h1>
+                        <p class="font-mono text-gray-400 text-sm tracking-wide mt-6 slide-up-3">Feito por Benício
+                            Magalhães</p>
+                    </div>
+                </div>
+
+                <div
+                    class="flex flex-col md:flex-row justify-between items-start md:items-end w-full border-t border-brand-border pt-6 md:pt-8 mt-12 md:mt-16 slide-up-3 relative z-10">
+                    <div>
+                        <p class="text-lg md:text-xl text-gray-400 mb-1">Para: <span
+                                class="text-gray-100 font-semibold">Fernandes
+                                & Parente Advogados</span></p>
+                        <p class="text-sm md:text-md text-gray-500">Benchmark Estratégico e Otimização</p>
+                    </div>
+                    <div class="flex gap-4 mt-8 md:mt-0 text-accent-emerald animate-bounce">
+                        <i data-lucide="arrow-down" class="w-8 h-8"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: Contexto -->
+        <section class="slide snap-start w-full h-screen flex items-center px-6 md:px-16" id="slide-2">
+            <div class="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div class="space-y-6">
+                    <div
+                        class="inline-flex items-center gap-2 px-3 py-1 border border-brand-border bg-brand-surface text-sm font-mono text-gray-400 slide-up">
+                        <i data-lucide="scan" class="w-4 h-4"></i> Radiografia da Empresa
+                    </div>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold slide-up">DNA de Alta Escala</h2>
+                    <p class="text-xl text-gray-400 leading-relaxed slide-up">O escritório não opera de forma artesanal.
+                        Trata-se de uma máquina processual com mentalidade de produto, focada na isenção de IR por Lei
+                        7.713/88.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 slide-up">
+                    <div
+                        class="p-6 border border-brand-border bg-brand-surface relative overflow-hidden group hover:border-accent-emerald transition-colors duration-300">
+                        <i data-lucide="crosshair" class="w-6 h-6 text-accent-gold mb-4"></i>
+                        <h3 class="font-bold text-lg mb-2">Nicho Ultra Focado</h3>
+                        <p class="text-sm text-gray-400">Previsibilidade total do tipo de cliente e documentação de
+                            entrada.</p>
+                    </div>
+                    <div
+                        class="p-6 border border-brand-border bg-brand-surface relative overflow-hidden group hover:border-accent-emerald transition-colors duration-300">
+                        <i data-lucide="globe" class="w-6 h-6 text-accent-gold mb-4"></i>
+                        <h3 class="font-bold text-lg mb-2">100% Digital</h3>
+                        <p class="text-sm text-gray-400">Operação nacional pronta para ser conectada a fluxos de dados
+                            via API.</p>
+                    </div>
+                    <div
+                        class="p-6 border border-brand-border bg-brand-surface relative overflow-hidden group hover:border-accent-emerald transition-colors duration-300">
+                        <i data-lucide="layers" class="w-6 h-6 text-accent-gold mb-4"></i>
+                        <h3 class="font-bold text-lg mb-2">Padrão Repetitivo</h3>
+                        <p class="text-sm text-gray-400">Altamente viável para treinamento e inferência de modelos LLM.
+                        </p>
+                    </div>
+                    <div
+                        class="p-6 border border-brand-border bg-brand-surface relative overflow-hidden group hover:border-accent-emerald transition-colors duration-300">
+                        <i data-lucide="target" class="w-6 h-6 text-accent-gold mb-4"></i>
+                        <h3 class="font-bold text-lg mb-2">Custo Fixo x Volume</h3>
+                        <p class="text-sm text-gray-400">Automação reduzirá onboarding de novos clientes a quase custo
+                            zero.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: Diagnóstico -->
+        <section class="slide snap-start w-full h-screen flex flex-col justify-center px-6 md:px-16" id="slide-3">
+            <div class="max-w-7xl mx-auto w-full">
+                <h2 class="font-display text-4xl md:text-5xl font-bold mb-12 slide-up">Gargalos Operacionais</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Impacto Alto -->
+                    <div
+                        class="p-8 border border-accent-crimson/50 bg-gradient-to-b from-accent-crimson/10 to-transparent slide-up">
+                        <div class="flex justify-between items-start mb-6">
+                            <h3 class="font-display text-2xl font-bold">Triagem<br>Manual</h3>
+                            <span
+                                class="px-2 py-1 bg-accent-crimson text-white text-xs font-bold uppercase tracking-wider">Alto
+                                Impacto</span>
+                        </div>
+                        <ul class="space-y-4 text-gray-400 text-sm">
+                            <li class="flex gap-3 items-start"><i data-lucide="alert-circle"
+                                    class="w-4 h-4 text-accent-crimson shrink-0 mt-1"></i> Leads frios sem direito à lei
+                                consumindo tempo da equipe.</li>
+                            <li class="flex gap-3 items-start"><i data-lucide="alert-circle"
+                                    class="w-4 h-4 text-accent-crimson shrink-0 mt-1"></i> Laudos inválidos, faltando
+                                CID ou carimbo atrapalhando Gov.br.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Impacto Médio-Alto -->
+                    <div
+                        class="p-8 border border-accent-gold/50 bg-gradient-to-b from-accent-gold/10 to-transparent slide-up delay-100">
+                        <div class="flex justify-between items-start mb-6">
+                            <h3 class="font-display text-2xl font-bold">Fricção c/<br>Cliente</h3>
+                            <span
+                                class="px-2 py-1 bg-accent-gold text-brand-base text-xs font-bold uppercase tracking-wider">Volume</span>
+                        </div>
+                        <ul class="space-y-4 text-gray-400 text-sm">
+                            <li class="flex gap-3 items-start"><i data-lucide="alert-triangle"
+                                    class="w-4 h-4 text-accent-gold shrink-0 mt-1"></i> Alto volume de tickets "Como
+                                está meu processo?"</li>
+                            <li class="flex gap-3 items-start"><i data-lucide="alert-triangle"
+                                    class="w-4 h-4 text-accent-gold shrink-0 mt-1"></i> Processo administrativo no
+                                INSS/Receita lento, gerando ansiedade.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Impacto Estratégico -->
+                    <div class="p-8 border border-brand-border bg-brand-surface slide-up delay-200">
+                        <div class="flex justify-between items-start mb-6">
+                            <h3 class="font-display text-2xl font-bold">Base<br>Dados</h3>
+                            <span
+                                class="px-2 py-1 bg-gray-600 text-white text-xs font-bold uppercase tracking-wider">Estratégico</span>
+                        </div>
+                        <ul class="space-y-4 text-gray-400 text-sm">
+                            <li class="flex gap-3 items-start"><i data-lucide="database"
+                                    class="w-4 h-4 text-gray-400 shrink-0 mt-1"></i> Reuniões não estruturadas que
+                                perdem tracking de decisão.</li>
+                            <li class="flex gap-3 items-start"><i data-lucide="database"
+                                    class="w-4 h-4 text-gray-400 shrink-0 mt-1"></i> Falta de BI operacional para
+                                visualizar taxas de conversão/deferimento.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 4: Solução 1 -->
+        <section class="slide snap-start w-full h-screen flex items-center px-6 md:px-16" id="slide-4">
+            <div class="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div class="space-y-6">
+                    <div
+                        class="inline-flex items-center gap-2 px-3 py-1 border border-brand-border bg-brand-surface text-sm font-mono text-gray-400 slide-up">
+                        <span class="text-accent-emerald font-bold">01</span> Solução
+                    </div>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold slide-up">Pré-Diagnóstico Jurídico c/ IA</h2>
+                    <p class="text-xl text-gray-400 leading-relaxed slide-up">Triagem automatizada no instante zero para
+                        poupar o tempo do time jurídico.</p>
+
+                    <div class="mt-8 space-y-4 slide-up">
+                        <div class="p-4 border border-brand-border bg-brand-surface/50">
+                            <h4 class="font-bold text-accent-emerald text-sm uppercase tracking-wider mb-2">Fluxo</h4>
+                            <div class="flex items-center flex-wrap gap-2 text-sm text-gray-400 font-mono">
+                                <span class="text-gray-100">WhatsApp</span> <i data-lucide="arrow-right"
+                                    class="w-4 h-4"></i>
+                                <span>IA Classifica Doença</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                <span>Valida CID</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                <span>Checa Lei</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                <span class="text-gray-100">CRM (Score)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="p-8 border border-accent-emerald/30 bg-gradient-to-br from-accent-emerald/5 to-transparent relative overflow-hidden group slide-up">
+                    <div
+                        class="absolute top-0 right-0 w-32 h-32 bg-accent-emerald filter blur-[64px] opacity-10 group-hover:opacity-20 transition-opacity duration-500">
+                    </div>
+                    <i data-lucide="target" class="w-8 h-8 text-accent-emerald mb-6"></i>
+                    <h3 class="font-display text-2xl font-bold mb-4">Resultado Esperado</h3>
+                    <ul class="space-y-4 text-gray-300">
+                        <li class="flex items-start gap-3"><i data-lucide="check"
+                                class="w-5 h-5 text-accent-emerald shrink-0"></i> Advogado só pega lead quente e
+                            qualificado.</li>
+                        <li class="flex items-start gap-3"><i data-lucide="clock"
+                                class="w-5 h-5 text-accent-emerald shrink-0"></i> Redução de 40–60% do tempo de análise
+                            inicial.</li>
+                        <li class="flex items-start gap-3"><i data-lucide="shield-check"
+                                class="w-5 h-5 text-accent-emerald shrink-0"></i> Know-how comprovado: já implementado
+                            em lead scoring.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: Solução 2 -->
+        <section class="slide snap-start w-full h-screen flex items-center px-6 md:px-16" id="slide-5">
+            <div class="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div class="space-y-6 md:order-2">
+                    <div
+                        class="inline-flex items-center gap-2 px-3 py-1 border border-brand-border bg-brand-surface text-sm font-mono text-gray-400 slide-up">
+                        <span class="text-accent-gold font-bold">02</span> Solução
+                    </div>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold slide-up">Validador Inteligente<br>de Docs
+                        Médicos</h2>
+                    <p class="text-xl text-gray-400 leading-relaxed slide-up">Auditoria automatizada antes do protocolo
+                        no INSS/Receita.</p>
+
+                    <div class="mt-8 grid xl:grid-cols-2 gap-4 slide-up">
+                        <div
+                            class="p-4 border border-brand-border bg-brand-surface text-sm text-gray-400 flex items-center gap-3">
+                            <i data-lucide="scan-text" class="w-5 h-5 text-gray-100"></i> Leitura OCR + LLM
+                        </div>
+                        <div
+                            class="p-4 border border-brand-border bg-brand-surface text-sm text-gray-400 flex items-center gap-3">
+                            <i data-lucide="file-search" class="w-5 h-5 text-gray-100"></i> Verificação de CID
+                        </div>
+                        <div
+                            class="p-4 border border-brand-border bg-brand-surface text-sm text-gray-400 flex items-center gap-3">
+                            <i data-lucide="calendar-check" class="w-5 h-5 text-gray-100"></i> Data do Diagnóstico
+                        </div>
+                        <div
+                            class="p-4 border border-brand-border bg-brand-surface text-sm text-gray-400 flex items-center gap-3">
+                            <i data-lucide="pen-tool" class="w-5 h-5 text-gray-100"></i> Checagem de Assinatura
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="p-8 border border-accent-gold/30 bg-gradient-to-br from-accent-gold/5 to-transparent relative overflow-hidden group md:order-1 slide-up">
+                    <div
+                        class="absolute top-0 right-0 w-32 h-32 bg-accent-gold filter blur-[64px] opacity-10 group-hover:opacity-20 transition-opacity duration-500">
+                    </div>
+                    <i data-lucide="check-square" class="w-8 h-8 text-accent-gold mb-6"></i>
+                    <h3 class="font-display text-2xl font-bold mb-4">Entrega e Impacto</h3>
+                    <div class="space-y-6 text-gray-300">
+                        <div>
+                            <h4 class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-2">Entregável</h4>
+                            <p class="p-3 bg-brand-base border border-brand-border text-gray-300">Checklist automático
+                                gerado antes de qualquer protocolo oficial.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-2">Impacto Direto
+                            </h4>
+                            <p class="p-3 bg-brand-base border-l-2 border-accent-gold text-gray-300">Redução drástica
+                                nas taxas de indeferimento administrativo por falha documental.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 6: Solução 3 -->
+        <section class="slide snap-start w-full h-screen flex items-center px-6 md:px-16" id="slide-6">
+            <div class="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div class="space-y-6">
+                    <div
+                        class="inline-flex items-center gap-2 px-3 py-1 border border-brand-border bg-brand-surface text-sm font-mono text-gray-400 slide-up">
+                        <span class="text-accent-emerald font-bold">03</span> Solução
+                    </div>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold slide-up">Organização Automática de Casos
+                    </h2>
+                    <p class="text-xl text-gray-400 leading-relaxed slide-up">Fim do caos documental. Padronização total
+                        para cada novo cliente fechado.</p>
+
+                    <ul class="mt-8 space-y-4 slide-up">
+                        <li class="flex items-center gap-4 p-4 border border-brand-border bg-brand-surface/50">
+                            <span
+                                class="w-8 h-8 flex items-center justify-center bg-brand-base border border-brand-border font-mono text-xs text-gray-500">1</span>
+                            <span class="text-gray-300">Geração de pasta estruturada na nuvem</span>
+                        </li>
+                        <li class="flex items-center gap-4 p-4 border border-brand-border bg-brand-surface/50">
+                            <span
+                                class="w-8 h-8 flex items-center justify-center bg-brand-base border border-brand-border font-mono text-xs text-gray-500">2</span>
+                            <span class="text-gray-300">Nomenclatura padronizada dos arquivos</span>
+                        </li>
+                        <li class="flex items-center gap-4 p-4 border border-brand-border bg-brand-surface/50">
+                            <span
+                                class="w-8 h-8 flex items-center justify-center bg-brand-base border border-brand-border font-mono text-xs text-gray-500">3</span>
+                            <span class="text-gray-300">Indexação automática de documentos</span>
+                        </li>
+                        <li class="flex items-center gap-4 p-4 border border-brand-border bg-brand-surface/50">
+                            <span
+                                class="w-8 h-8 flex items-center justify-center bg-brand-base border border-brand-border font-mono text-xs text-gray-500">4</span>
+                            <span class="text-gray-300">Atualização de status no CRM via Webhooks</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="flex justify-center slide-up">
+                    <div class="w-full max-w-md p-8 border border-brand-border bg-[#161622] relative shadow-2xl">
+                        <div class="absolute -top-3 -left-3 w-6 h-6 border-t-2 border-l-2 border-accent-emerald"></div>
+                        <div class="absolute -bottom-3 -right-3 w-6 h-6 border-b-2 border-r-2 border-accent-emerald">
+                        </div>
+                        <i data-lucide="folder-check" class="w-12 h-12 text-gray-400 mb-6 mx-auto"></i>
+                        <h3 class="font-bold text-xl text-center mb-2">Processo Escalável</h3>
+                        <p class="text-center text-gray-400 text-sm">Garante que o escritório possa dobrar de tamanho
+                            sem dobrar a desordem no storage.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 7: Solução 4 -->
+        <section class="slide snap-start w-full h-screen flex items-center px-6 md:px-16" id="slide-7">
+            <div class="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div class="space-y-6 md:order-2">
+                    <div
+                        class="inline-flex items-center gap-2 px-3 py-1 border border-brand-border bg-brand-surface text-sm font-mono text-gray-400 slide-up">
+                        <span class="text-white font-bold">04</span> Solução
+                    </div>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold slide-up">Monitor de Processo Automatizado
+                    </h2>
+                    <p class="text-xl text-gray-400 leading-relaxed slide-up">Robô de consulta que tira o peso
+                        operacional do time jurídico e de atendimento.</p>
+
+                    <div class="mt-8 space-y-6 slide-up">
+                        <div class="grid grid-cols-1 gap-4 text-sm font-mono">
+                            <div
+                                class="flex items-center justify-between p-4 border border-brand-border bg-brand-surface">
+                                <span class="text-gray-400">01. Consulta</span>
+                                <span class="text-accent-emerald">Robô checa status processual</span>
+                            </div>
+                            <div
+                                class="flex items-center justify-between p-4 border border-brand-border bg-brand-surface">
+                                <span class="text-gray-400">02. Log</span>
+                                <span class="text-accent-emerald">Atualiza CRM automaticamente</span>
+                            </div>
+                            <div
+                                class="flex items-center justify-between p-4 border border-brand-border bg-brand-surface">
+                                <span class="text-gray-400">03. Ação</span>
+                                <span class="text-accent-emerald">Dispara notificação ao cliente</span>
+                            </div>
+                        </div>
+                        <p class="p-4 border-l-2 border-white bg-white/5 text-gray-300">
+                            <strong>Impacto real:</strong> Redução significativa do tempo da equipe operacional gasto
+                            apenas prestando informações básicas aos clientes ansiosos.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex justify-center slide-up md:order-1">
+                    <div class="relative w-full aspect-square max-w-[400px]">
+                        <!-- Abstract representation of automated process -->
+                        <div
+                            class="absolute inset-4 rounded-full border border-dashed border-gray-600 animate-[spin_60s_linear_infinite]">
+                        </div>
+                        <div class="absolute inset-12 rounded-full border border-brand-border"></div>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <i data-lucide="refresh-cw"
+                                class="w-12 h-12 text-gray-100 mb-4 animate-[spin_10s_linear_infinite_reverse]"></i>
+                            <span class="font-bold tracking-widest text-sm uppercase text-gray-400">Sync 24/7</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 8: Solução 5 -->
+        <section class="slide snap-start w-full h-screen flex flex-col justify-center px-6 md:px-16" id="slide-8">
+            <div class="max-w-7xl mx-auto w-full text-center mb-16 slide-up">
+                <div
+                    class="inline-flex items-center gap-2 px-3 py-1 border border-brand-border bg-brand-surface text-sm font-mono text-gray-400 mb-6">
+                    <span class="text-accent-emerald font-bold">05</span> Solução
+                </div>
+                <h2 class="font-display text-4xl md:text-5xl font-bold">Assistente Jurídico Interno</h2>
+            </div>
+
+            <div class="max-w-5xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="p-8 border border-brand-border bg-brand-surface slide-up">
+                    <h3 class="font-mono text-sm uppercase tracking-widest text-gray-500 mb-6">Base de Conhecimento
+                        (RAG)</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-3 text-gray-300"><i data-lucide="scale"
+                                class="w-5 h-5 text-gray-500"></i> Jurisprudência recente do STJ</li>
+                        <li class="flex items-center gap-3 text-gray-300"><i data-lucide="book-open"
+                                class="w-5 h-5 text-gray-500"></i> Casos anteriores de sucesso do escritório</li>
+                        <li class="flex items-center gap-3 text-gray-300"><i data-lucide="x-circle"
+                                class="w-5 h-5 text-gray-500"></i> Padrões de contestação da Receita Federal</li>
+                    </ul>
+                </div>
+
+                <div
+                    class="p-8 border-l-2 border-accent-emerald bg-gradient-to-r from-accent-emerald/5 to-transparent slide-up delay-100">
+                    <h3 class="font-mono text-sm uppercase tracking-widest text-accent-emerald mb-6">Funções da IA de
+                        Apoio</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-4 p-3 bg-brand-base">
+                            <i data-lucide="lightbulb" class="w-5 h-5 text-accent-emerald shrink-0 mt-0.5"></i>
+                            <div>
+                                <strong class="block text-gray-100 mb-1">Sugerir Fundamentação</strong>
+                                <span class="text-sm text-gray-400">Modelos de teses vencedoras pro caso
+                                    específico.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4 p-3 bg-brand-base">
+                            <i data-lucide="alert-triangle" class="w-5 h-5 text-accent-emerald shrink-0 mt-0.5"></i>
+                            <div>
+                                <strong class="block text-gray-100 mb-1">Alertar Risco</strong>
+                                <span class="text-sm text-gray-400">Prever churn administrativo com base na
+                                    jurisprudência.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4 p-3 bg-brand-base">
+                            <i data-lucide="git-branch" class="w-5 h-5 text-accent-emerald shrink-0 mt-0.5"></i>
+                            <div>
+                                <strong class="block text-gray-100 mb-1">Estratégia Viável</strong>
+                                <span class="text-sm text-gray-400">Recomendar via Administrativa vs Judicial logo no
+                                    início.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 9: Solução 6 -->
+        <section class="slide snap-start w-full h-screen flex items-center px-6 md:px-16" id="slide-9">
+            <div class="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div class="space-y-6">
+                    <div
+                        class="inline-flex items-center gap-2 px-3 py-1 border border-brand-border bg-brand-surface text-sm font-mono text-gray-400 slide-up">
+                        <span class="text-accent-gold font-bold">06</span> Solução
+                    </div>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold slide-up">Analisador de<br>Reuniões Internas
+                    </h2>
+                    <p class="text-xl text-gray-400 leading-relaxed slide-up">Adaptação real de um projeto do meu
+                        portfólio para preservar o core intelectual do escritório.</p>
+
+                    <div class="mt-8 border border-brand-border p-6 bg-brand-base slide-up">
+                        <h4 class="font-mono text-xs uppercase tracking-widest text-gray-500 mb-4">Pipeline de Extração
+                            (IA)</h4>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="flex items-center gap-2 text-gray-300 p-2 bg-brand-surface"><i
+                                    data-lucide="check-square" class="w-4 h-4 text-accent-gold"></i> Decisões</div>
+                            <div class="flex items-center gap-2 text-gray-300 p-2 bg-brand-surface"><i
+                                    data-lucide="list-todo" class="w-4 h-4 text-accent-gold"></i> Tarefas</div>
+                            <div class="flex items-center gap-2 text-gray-300 p-2 bg-brand-surface"><i
+                                    data-lucide="calendar" class="w-4 h-4 text-accent-gold"></i> Prazos</div>
+                            <div class="flex items-center gap-2 text-gray-300 p-2 bg-brand-surface"><i
+                                    data-lucide="shield-alert" class="w-4 h-4 text-accent-gold"></i> Riscos</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-8 border border-brand-border relative overflow-hidden slide-up">
+                    <div class="absolute inset-0 noise-overlay opacity-10"></div>
+                    <i data-lucide="mic" class="w-8 h-8 text-gray-100 mb-6 relative z-10"></i>
+                    <h3 class="font-display text-2xl font-bold mb-4 relative z-10">Como funciona:</h3>
+                    <p class="text-gray-400 mb-6 relative z-10 leading-relaxed">As reuniões estratégicas dos sócios são
+                        transcritas automaticamente. A inteligência artificial extrai o suco da conversa e
+                        <strong>atualiza o fluxo do CRM ou base de tarefas automaticamente</strong>.
+                    </p>
+                    <div
+                        class="inline-block px-4 py-2 bg-white text-black font-bold text-sm tracking-wide relative z-10">
+                        Zero Perda de Contexto
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 10: Solução 7 (Dashboard) -->
+        <section class="slide snap-start w-full h-screen flex flex-col justify-center px-6 md:px-16" id="slide-10">
+            <div class="max-w-7xl mx-auto w-full">
+                <div class="mb-12 slide-up">
+                    <div
+                        class="inline-flex items-center gap-2 px-3 py-1 border border-brand-border bg-brand-surface text-sm font-mono text-gray-400 mb-6">
+                        <span class="text-accent-emerald font-bold">07</span> Solução
+                    </div>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold">Dashboard de Eficiência Operacional <span
+                            class="text-gray-600 text-2xl align-top font-normal">(Visão Futura)</span></h2>
+                </div>
+
+                <!-- Dashboard Mockup/Visual -->
+                <div
+                    class="border border-brand-border bg-brand-surface p-6 md:p-10 slide-up shadow-2xl relative overflow-hidden">
+                    <div
+                        class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-accent-emerald via-accent-gold to-brand-surface">
+                    </div>
+
+                    <div class="flex flex-col md:flex-row justify-between mb-8 opacity-70">
+                        <div class="font-mono text-xs uppercase tracking-widest text-gray-400">Previsibilidade Total
+                        </div>
+                        <div class="font-mono text-xs text-accent-emerald flex items-center gap-2">
+                            <div class="w-2 h-2 rounded-full bg-accent-emerald animate-pulse"></div> Live Data
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mb-8">
+                        <div>
+                            <p class="text-sm text-gray-500 bg-brand-base px-2 py-1 inline-block mb-2">Conv. Lead →
+                                Contrato</p>
+                            <div class="text-3xl font-display font-bold text-white">18.4%</div>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 bg-brand-base px-2 py-1 inline-block mb-2">Taxa de
+                                Deferimento Adm.</p>
+                            <div class="text-3xl font-display font-bold text-white">62%</div>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 bg-brand-base px-2 py-1 inline-block mb-2">Tempo Médio
+                                (Protocolo)</p>
+                            <div class="text-3xl font-display font-bold text-accent-emerald">14 dias</div>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 bg-brand-base px-2 py-1 inline-block mb-2">Tempo Médio
+                                (Sentença)</p>
+                            <div class="text-3xl font-display font-bold text-accent-gold">8.5 meses</div>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 bg-brand-base px-2 py-1 inline-block mb-2">% Casos
+                                Judicializados</p>
+                            <div class="text-3xl font-display font-bold text-gray-300">38%</div>
+                        </div>
+                        <div class="border-l-2 border-accent-emerald pl-4">
+                            <p class="text-sm text-accent-emerald bg-accent-emerald/10 px-2 py-1 inline-block mb-2">
+                                Revenue Pipeline</p>
+                            <div class="text-3xl font-display font-bold text-white">R$ 1.2M</div>
+                        </div>
+                    </div>
+
+                    <p class="text-center font-mono text-sm text-gray-500 pt-6 border-t border-brand-border">O Dashboard
+                        transforma o escritório de uma operação corretiva em uma operação previsível.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 11: Arquitetura Técnica -->
+        <section class="slide snap-start w-full h-screen flex flex-col justify-center px-6 md:px-16" id="slide-11">
+            <div class="max-w-7xl mx-auto w-full">
+                <h2 class="font-display text-4xl font-bold mb-16 slide-up text-center">Topologia do Hub Operacional</h2>
+
+                <div class="relative max-w-4xl mx-auto">
+                    <!-- Linha Conectora Central H -->
+                    <div
+                        class="absolute top-1/2 left-0 w-full h-px bg-brand-border -translate-y-1/2 hidden md:block z-0">
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative z-10 text-center slide-up">
+                        <!-- Node 1 -->
+                        <div class="flex flex-col items-center group">
+                            <div
+                                class="w-20 h-20 bg-brand-surface border border-brand-border flex items-center justify-center shadow-lg group-hover:border-accent-emerald group-hover:shadow-glow-emerald transition-all duration-300">
+                                <i data-lucide="smartphone" class="w-8 h-8 text-gray-300"></i>
+                            </div>
+                            <h4 class="mt-4 font-bold text-sm uppercase tracking-wide">Origem</h4>
+                            <p class="text-xs text-gray-500 mt-2">WhatsApp / WABA<br>Envio do Laudo</p>
+                        </div>
+
+                        <!-- Node 2 -->
+                        <div class="flex flex-col items-center group">
+                            <div
+                                class="w-20 h-20 bg-brand-surface border border-accent-emerald flex items-center justify-center shadow-glow-emerald">
+                                <span class="font-bold text-xl text-accent-emerald font-mono">n8n</span>
+                            </div>
+                            <h4 class="mt-4 font-bold text-sm uppercase tracking-wide text-accent-emerald">Nervo Central
+                            </h4>
+                            <p class="text-xs text-gray-500 mt-2">Validação OCR<br>Checklist de Regras</p>
+                        </div>
+
+                        <!-- Node 3 -->
+                        <div class="flex flex-col items-center group">
+                            <div
+                                class="w-20 h-20 bg-brand-surface border border-brand-border flex items-center justify-center shadow-lg group-hover:border-accent-gold transition-all duration-300">
+                                <i data-lucide="cpu" class="w-8 h-8 text-accent-gold"></i>
+                            </div>
+                            <h4 class="mt-4 font-bold text-sm uppercase tracking-wide">Inteligência</h4>
+                            <p class="text-xs text-gray-500 mt-2">LLM (OpenAI)<br>Extração Estruturada</p>
+                        </div>
+
+                        <!-- Node 4 -->
+                        <div class="flex flex-col items-center group">
+                            <div
+                                class="w-20 h-20 bg-brand-surface border border-brand-border flex items-center justify-center shadow-lg group-hover:border-white transition-all duration-300">
+                                <i data-lucide="layout-dashboard" class="w-8 h-8 text-gray-300"></i>
+                            </div>
+                            <h4 class="mt-4 font-bold text-sm uppercase tracking-wide">CRM Operacional</h4>
+                            <p class="text-xs text-gray-500 mt-2">Kommo / Database<br>Geração de Pasta</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 6: Roadmap 90 Dias -->
+        <section class="slide snap-start w-full h-screen flex flex-col justify-center px-6 md:px-16" id="slide-6">
+            <div class="max-w-6xl mx-auto w-full">
+                <h2 class="font-display text-4xl md:text-5xl font-bold mb-16 slide-up">Roadmap de Implementação (90
+                    Dias)</h2>
+
+                <div class="space-y-8 relative">
+                    <!-- Linha V -->
+                    <div class="absolute top-0 bottom-0 left-6 w-px bg-brand-border"></div>
+
+                    <!-- M1 -->
+                    <div class="relative pl-16 slide-up">
+                        <div class="absolute top-1.5 left-5 w-3 h-3 bg-accent-emerald rounded-none -translate-x-[5px]">
+                        </div>
+                        <div
+                            class="flex flex-col md:flex-row gap-4 md:items-center justify-between border-b border-brand-border pb-6">
+                            <div>
+                                <h3 class="text-2xl font-bold mb-1">Mês 1: Quick Wins</h3>
+                                <p class="text-gray-400">Implementação de pré-diagnóstico (Lead Scoring IA) em todos os
+                                    canais de entrada.</p>
+                            </div>
+                            <div
+                                class="shrink-0 text-accent-emerald font-mono uppercase text-sm border border-accent-emerald px-3 py-1">
+                                Entrega Rápida</div>
+                        </div>
+                    </div>
+
+                    <!-- M2 -->
+                    <div class="relative pl-16 slide-up delay-100">
+                        <div
+                            class="absolute top-1.5 left-5 w-3 h-3 bg-brand-base border-2 border-accent-gold rounded-none -translate-x-[5px]">
+                        </div>
+                        <div
+                            class="flex flex-col md:flex-row gap-4 md:items-center justify-between border-b border-brand-border pb-6">
+                            <div>
+                                <h3 class="text-2xl font-bold mb-1">Mês 2: Barreira de Qualidade</h3>
+                                <p class="text-gray-400">Lançamento do OCR Médico + Padronização automática de pastas
+                                    documentais via API.</p>
+                            </div>
+                            <div
+                                class="shrink-0 text-accent-gold font-mono uppercase text-sm border border-accent-gold px-3 py-1">
+                                Coração da Op.</div>
+                        </div>
+                    </div>
+
+                    <!-- M3 -->
+                    <div class="relative pl-16 slide-up delay-200">
+                        <div
+                            class="absolute top-1.5 left-5 w-3 h-3 bg-brand-base border-2 border-gray-600 rounded-none -translate-x-[5px]">
+                        </div>
+                        <div class="flex flex-col md:flex-row gap-4 md:items-center justify-between">
+                            <div>
+                                <h3 class="text-2xl font-bold mb-1">Mês 3: BI & Retenção</h3>
+                                <p class="text-gray-400">Automação de Follow-up (ansiedade cliente) e Dashboards visuais
+                                    focado em métricas C-Level.</p>
+                            </div>
+                            <div
+                                class="shrink-0 text-gray-500 font-mono uppercase text-sm border border-gray-600 px-3 py-1">
+                                Escala Pura</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 7: Impacto (Numbers) -->
+        <section class="slide snap-start w-full h-screen flex flex-col justify-center px-6 md:px-16" id="slide-7">
+            <div class="max-w-7xl mx-auto w-full text-center">
+                <p class="font-mono text-accent-gold text-sm tracking-widest uppercase mb-12 slide-up">O Foco não é
+                    Ferramenta, é Resultado.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 slide-up">
+                    <div class="border-t-2 border-accent-emerald pt-8 text-left group">
+                        <div class="font-display text-5xl md:text-7xl font-bold text-white mb-2 counter"
+                            data-target="60">0</div>
+                        <span class="text-accent-emerald text-3xl font-bold">%</span>
+                        <h4 class="text-lg font-bold uppercase mt-4 text-gray-300">Menos Tempo Desperdiçado</h4>
+                        <p class="text-sm text-gray-500 mt-2">em análise jurídica inicial</p>
+                    </div>
+
+                    <div class="border-t-2 border-accent-gold pt-8 text-left group">
+                        <div class="font-display text-5xl md:text-7xl font-bold text-white mb-2 counter"
+                            data-target="40">0</div>
+                        <span class="text-accent-gold text-3xl font-bold">%</span>
+                        <h4 class="text-lg font-bold uppercase mt-4 text-gray-300">Menos Tickets de Suporte</h4>
+                        <p class="text-sm text-gray-500 mt-2">via follow-up ativo automático</p>
+                    </div>
+
+                    <div class="border-t-2 border-gray-500 pt-8 text-left group">
+                        <div class="font-display text-5xl md:text-7xl font-bold text-white mb-2 counter"
+                            data-target="99">0</div>
+                        <span class="text-gray-400 text-3xl font-bold">%</span>
+                        <h4 class="text-lg font-bold uppercase mt-4 text-gray-300">Acurácia Documental</h4>
+                        <p class="text-sm text-gray-500 mt-2">antes do protocolo INSS/Gov.br</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 8: Encerramento -->
+        <section
+            class="slide snap-start w-full h-screen flex flex-col justify-center items-center text-center px-6 md:px-16"
+            id="slide-8">
+            <div class="max-w-4xl mx-auto slide-up">
+                <i data-lucide="zap" class="w-12 h-12 text-accent-emerald mx-auto mb-8"></i>
+                <h2 class="font-display text-4xl md:text-6xl font-bold mb-8 leading-tight">
+                    A vaga é para código.<br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent-emerald to-accent-gold">Meu
+                        propósito é lucro.</span>
+                </h2>
+                <p class="text-xl text-gray-400 mb-12 max-w-2xl mx-auto">Preparado para organizar, integrar e construir
+                    a esteira que fará o Fernandes & Parente escalar com o dobro de casos e a metade do atrito.</p>
+
+                <div
+                    class="inline-flex items-center gap-4 bg-brand-surface border border-brand-border px-8 py-4 uppercase tracking-widest text-sm font-bold shadow-lg">
+                    Pronto para Execução
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
